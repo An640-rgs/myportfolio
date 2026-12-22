@@ -61,13 +61,9 @@ updateProgress();
 /* Mouse effects (desktop only) */
 if(finePointer&&!reducedMotion){
   const glow=document.querySelector(".cursor-glow");
-  const layers=[[".monogram",14],[".orbit-one",-10],[".orbit-two",-18],[".spark-one",30],[".spark-two",-30]].map(([selector,depth])=>[document.querySelector(selector),depth]);
   window.addEventListener("pointermove",e=>{
     glow.style.opacity=1;
     glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
-    const x=e.clientX/window.innerWidth-0.5,y=e.clientY/window.innerHeight-0.5;
-    layers.forEach(([el,depth])=>el.style.marginLeft=`${x*depth*2}px`);
-    layers.forEach(([el,depth])=>el.style.marginTop=`${y*depth*2}px`);
   },{passive:true});
 
   document.querySelectorAll(".skill-card,.project-card").forEach(card=>{
@@ -87,45 +83,4 @@ if(finePointer&&!reducedMotion){
     });
     button.addEventListener("pointerleave",()=>button.style.transform="");
   });
-}
-
-/* Neural-network style particles behind the hero */
-const canvas=document.querySelector(".hero-canvas");
-if(canvas&&!reducedMotion){
-  const ctx=canvas.getContext("2d");
-  let width=0,height=0,points=[],frame=0,visible=true;
-  const mouse={x:-999,y:-999};
-  function resize(){
-    const ratio=Math.min(window.devicePixelRatio||1,2);
-    width=canvas.clientWidth;height=canvas.clientHeight;
-    canvas.width=width*ratio;canvas.height=height*ratio;
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    points=Array.from({length:Math.min(Math.floor(width/18),75)},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35}));
-  }
-  function line(a,b,alpha){
-    ctx.strokeStyle=`rgba(167,139,250,${alpha})`;
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-  }
-  function draw(){
-    ctx.clearRect(0,0,width,height);
-    points.forEach((p,i)=>{
-      p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0||p.x>width)p.vx*=-1;
-      if(p.y<0||p.y>height)p.vy*=-1;
-      ctx.fillStyle="rgba(196,181,253,.55)";
-      ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,Math.PI*2);ctx.fill();
-      for(let j=i+1;j<points.length;j++){
-        const d=Math.hypot(p.x-points[j].x,p.y-points[j].y);
-        if(d<120)line(p,points[j],(1-d/120)*0.22);
-      }
-      const m=Math.hypot(p.x-mouse.x,p.y-mouse.y);
-      if(m<180)line(p,mouse,(1-m/180)*0.55);
-    });
-    frame=visible?requestAnimationFrame(draw):0;
-  }
-  window.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;},{passive:true});
-  let lastWidth=window.innerWidth;
-  window.addEventListener("resize",()=>{if(window.innerWidth!==lastWidth){lastWidth=window.innerWidth;resize();}});
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!frame)frame=requestAnimationFrame(draw);}).observe(canvas);
-  resize();
 }
