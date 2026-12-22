@@ -23,12 +23,12 @@ body{background:transparent}
 @keyframes shimmer{to{opacity:.25}}
 
 /* Skill solar system */
-.solar{overflow:clip;position:relative;width:min(560px,100%);aspect-ratio:1;margin:10px auto 60px;container-type:size}
+.solar{position:relative;width:min(560px,100%);aspect-ratio:1;margin:10px auto 60px;container-type:size}
 .sun{position:absolute;inset:0;margin:auto;width:17%;height:17%;border-radius:50%;display:grid;place-items:center;font:500 clamp(.5rem,2.6cqw,.8rem) 'DM Mono',monospace;letter-spacing:.1em;color:#2a1200;background:radial-gradient(circle at 35% 35%,#fff6c2,#ffb347 55%,#ff6a3d);animation:flare 2.6s ease-in-out infinite alternate}
 @keyframes flare{from{box-shadow:0 0 30px #ffb34788,0 0 60px #ff6a3d44}to{box-shadow:0 0 50px #ffb347cc,0 0 110px #ff6a3d66}}
 .ring{--r:20cqw;--t:22s;position:absolute;top:50%;left:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border:1px dashed var(--line);border-radius:50%;animation:spin var(--t) linear infinite}
 .ring-2{--r:32cqw;--t:36s;animation-direction:reverse}
-.ring-3{--r:42cqw;--t:52s}
+.ring-3{--r:40cqw;--t:52s}
 .ring span{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a)*-1))}
 .ring b{position:absolute;translate:-50% -50%;white-space:nowrap;padding:4px 10px;border-radius:20px;border:1px solid #a78bfa66;background:#0d0c24;font:500 clamp(.55rem,2.4cqw,.75rem) 'DM Mono',monospace;box-shadow:0 0 14px #a78bfa44;animation:spin var(--t) linear infinite reverse}
 .ring-2 b{animation-direction:normal;border-color:#7dd3fc66}
@@ -52,3 +52,17 @@ body{background:transparent}
 
 @media(max-width:900px){.hero-art{transform:none}}
 @media(max-width:650px){.hero{padding-top:60px}.hero-art{height:360px;transform:none;margin:20px 0 0}.education-list{padding-left:32px}.timeline-rocket{left:1px}.education-list::before{left:12px}.education-item{grid-template-columns:64px 1fr;gap:10px}.edu-mark{display:none}}
+
+/* Extra motion */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.bands{position:relative;padding:45px 0;overflow:hidden}
+.bands .marquee{position:relative;width:110%;margin-left:-5%;rotate:-2.5deg;background:linear-gradient(90deg,#4c2f9e,#8b3f9b,#1f6387);border-color:#ffffff33;mask-image:none}
+.bands .marquee span,.bands .marquee i{color:#fff}
+.bands .marquee-back{position:absolute;top:45px;left:0;rotate:2.5deg;background:#0d0c24}
+.bands .marquee-back .marquee-track{animation-direction:reverse}
+.skill-card,.project-card,.skill-learning{isolation:isolate}
+.project-card{border-color:transparent;background:linear-gradient(#0e0d22e0,#0e0d22e0) padding-box,conic-gradient(from var(--spin),#a78bfa22,#a78bfa,#7dd3fc,#a78bfa22 40%,#f0abfc,#a78bfa22) border-box;animation:border-spin 5s linear infinite}
+@property --spin{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes border-spin{to{--spin:360deg}}
+main p,.section-heading,.hero h1{text-shadow:0 2px 14px #02020a}.hero h1 .gradient-text,.section-heading .gradient-text,.contact-inner .gradient-text{text-shadow:none}
+@media(max-width:650px){.solar{width:88%}}
