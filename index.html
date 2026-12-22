@@ -9,12 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="space.css"><script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script><script type="module" src="space.js"></script>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="space.css"><script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script><script src="effects.js" defer></script><script type="module" src="space.js"></script>
 </head>
 <body>
   <canvas id="space" aria-hidden="true"></canvas>
   <div class="shooting" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="progress" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <header class="site-header">
@@ -42,7 +43,7 @@
       <a class="scroll-cue" href="#about"><span></span> SCROLL TO LAUNCH</a>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><div><span>Python</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Data Analytics</span><i>✦</i><span>React</span><i>✦</i><span>SQL</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Node.js</span><i>✦</i><span>Pandas</span><i>✦</i><span>C++</span><i>✦</i><span>Deep Learning</span><i>✦</i></div><div><span>Python</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Data Analytics</span><i>✦</i><span>React</span><i>✦</i><span>SQL</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Node.js</span><i>✦</i><span>Pandas</span><i>✦</i><span>C++</span><i>✦</i><span>Deep Learning</span><i>✦</i></div></div></div>
+    <div class="bands" aria-hidden="true"><div class="marquee marquee-back" aria-hidden="true"><div class="marquee-track"><div><span>Python</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Data Analytics</span><i>✦</i><span>React</span><i>✦</i><span>SQL</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Node.js</span><i>✦</i><span>Pandas</span><i>✦</i><span>C++</span><i>✦</i><span>Deep Learning</span><i>✦</i></div><div><span>Python</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Data Analytics</span><i>✦</i><span>React</span><i>✦</i><span>SQL</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Node.js</span><i>✦</i><span>Pandas</span><i>✦</i><span>C++</span><i>✦</i><span>Deep Learning</span><i>✦</i></div></div></div><div class="marquee" aria-hidden="true"><div class="marquee-track"><div><span>Python</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Data Analytics</span><i>✦</i><span>React</span><i>✦</i><span>SQL</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Node.js</span><i>✦</i><span>Pandas</span><i>✦</i><span>C++</span><i>✦</i><span>Deep Learning</span><i>✦</i></div><div><span>Python</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Data Analytics</span><i>✦</i><span>React</span><i>✦</i><span>SQL</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Node.js</span><i>✦</i><span>Pandas</span><i>✦</i><span>C++</span><i>✦</i><span>Deep Learning</span><i>✦</i></div></div></div></div>
 
     <section class="section-wrap section-block" id="about">
       <div class="section-kicker">01 / MISSION PROFILE</div>
