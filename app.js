@@ -1,60 +1,7 @@
-// Typewriter Effect
-
-const menuIcon = document.getElementById("menuIcon");
-const navMenu = document.getElementById("navMenu");
-
-menuIcon.addEventListener("click", () => {
-  navMenu.classList.toggle("active");
-});
-
-const words = ["Web Developer", "UI Designer", "JavaScript Enthusiast"];
-let i = 0;
-let j = 0;
-let currentWord = "";
-let isDeleting = false;
-const typeDiv = document.getElementById("typewriter");
-
-function type() {
-  if (i < words.length) {
-    currentWord = words[i];
-    if (!isDeleting && j <= currentWord.length) {
-      typeDiv.innerHTML = currentWord.substring(0, j++);
-      setTimeout(type, 150);
-    } else if (isDeleting && j >= 0) {
-      typeDiv.innerHTML = currentWord.substring(0, j--);
-      setTimeout(type, 100);
-    } else if (!isDeleting) {
-      isDeleting = true;
-      setTimeout(type, 1000);
-    } else {
-      isDeleting = false;
-      i++;
-      if (i === words.length) i = 0;
-      setTimeout(type, 200);
-    }
-  }
-}
-type();
-
-// Portfolio Filter
-function filterProjects(category) {
-  const projects = document.querySelectorAll(".project");
-  projects.forEach((p) => {
-    const cat = p.getAttribute("data-category");
-    p.style.display = category === "all" || cat === category ? "block" : "none";
-  });
-}
-
-// Contact Form Validation
-document.getElementById("contactForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
-  if (name && email && message) {
-    alert("Message sent successfully!");
-    this.reset();
-  } else {
-    alert("Please fill all fields.");
-  }
-});
+const menuIcon=document.getElementById("menuIcon");
+const navMenu=document.getElementById("navMenu");
+if(menuIcon&&navMenu){menuIcon.addEventListener("click",()=>{const open=navMenu.classList.toggle("active");menuIcon.setAttribute("aria-expanded",String(open));});navMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navMenu.classList.remove("active");menuIcon.setAttribute("aria-expanded","false");}));}
+const words=["Python Development","Data Analytics","Machine Learning","Web Development"];
+const typeDiv=document.getElementById("typewriter");
+if(typeDiv){let wordIndex=0,charIndex=0,deleting=false;function type(){const word=words[wordIndex];typeDiv.textContent=word.substring(0,charIndex);if(!deleting&&charIndex<word.length){charIndex++;setTimeout(type,85);}else if(!deleting){deleting=true;setTimeout(type,1150);}else if(charIndex>0){charIndex--;setTimeout(type,42);}else{deleting=false;wordIndex=(wordIndex+1)%words.length;setTimeout(type,250);}}type();}
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
