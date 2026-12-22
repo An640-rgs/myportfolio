@@ -1,0 +1,54 @@
+/* ========== Space theme ========== */
+:root{--bg:#02020a;--line:rgba(167,180,255,.16)}
+html{background:var(--bg)}
+body{background:transparent}
+#space{position:fixed;inset:0;width:100%;height:100lvh;z-index:-2;pointer-events:none}
+.shooting{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.shooting i{position:absolute;width:130px;height:2px;border-radius:2px;rotate:-30deg;background:linear-gradient(90deg,#fff,#7dd3fc88,transparent)}
+.site-header{background:rgba(2,2,12,.6)}
+
+/* Hero planet */
+.hero-art{height:520px}
+#planet{position:absolute;inset:0;width:100%;height:100%}
+.hero-art .float-tag{background:#0b0b1fcc;backdrop-filter:blur(6px)}
+.planet-fallback{width:240px;height:240px;border-radius:50%;display:grid;grid-auto-flow:column;place-content:center;font-size:6rem;font-weight:700;background:radial-gradient(circle at 30% 30%,#8b6fd6,#241a4d 55%,#07061a);box-shadow:0 0 90px #7c5cff55}
+.planet-fallback span{color:var(--pink)}
+.hero-art.webgl .planet-fallback{display:none}
+
+/* Glass panels so the stars show through */
+.skill-card,.project-card,.skill-learning{background:rgba(14,13,34,.62);backdrop-filter:blur(8px);border-radius:14px;overflow:hidden}
+.marquee{background:rgba(10,9,28,.55)}
+.project-visual{border-radius:9px}
+.project-visual::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 65% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 65%,#fff,transparent),radial-gradient(1px 1px at 82% 55%,#fff,transparent),radial-gradient(1px 1px at 12% 80%,#fff,transparent);animation:shimmer 2.5s ease-in-out infinite alternate}
+@keyframes shimmer{to{opacity:.25}}
+
+/* Skill solar system */
+.solar{overflow:clip;position:relative;width:min(560px,100%);aspect-ratio:1;margin:10px auto 60px;container-type:size}
+.sun{position:absolute;inset:0;margin:auto;width:17%;height:17%;border-radius:50%;display:grid;place-items:center;font:500 clamp(.5rem,2.6cqw,.8rem) 'DM Mono',monospace;letter-spacing:.1em;color:#2a1200;background:radial-gradient(circle at 35% 35%,#fff6c2,#ffb347 55%,#ff6a3d);animation:flare 2.6s ease-in-out infinite alternate}
+@keyframes flare{from{box-shadow:0 0 30px #ffb34788,0 0 60px #ff6a3d44}to{box-shadow:0 0 50px #ffb347cc,0 0 110px #ff6a3d66}}
+.ring{--r:20cqw;--t:22s;position:absolute;top:50%;left:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border:1px dashed var(--line);border-radius:50%;animation:spin var(--t) linear infinite}
+.ring-2{--r:32cqw;--t:36s;animation-direction:reverse}
+.ring-3{--r:42cqw;--t:52s}
+.ring span{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a)*-1))}
+.ring b{position:absolute;translate:-50% -50%;white-space:nowrap;padding:4px 10px;border-radius:20px;border:1px solid #a78bfa66;background:#0d0c24;font:500 clamp(.55rem,2.4cqw,.75rem) 'DM Mono',monospace;box-shadow:0 0 14px #a78bfa44;animation:spin var(--t) linear infinite reverse}
+.ring-2 b{animation-direction:normal;border-color:#7dd3fc66}
+.ring-3 b{border-color:#f0abfc66}
+
+/* Flight log rocket */
+.education-list{position:relative;padding-left:44px}
+.education-list::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(var(--purple),var(--cyan),transparent)}
+.timeline-rocket{position:absolute;left:1px;top:0;font-size:1.4rem;rotate:135deg;translate:0 -50%;filter:drop-shadow(0 0 8px #ffb347)}
+
+/* Contact planet horizon */
+.contact-section{background:transparent;padding-bottom:170px}
+.contact-section::before{display:none}
+.horizon{position:absolute;left:50%;bottom:-1180px;width:1700px;height:1300px;margin-left:-850px;border-radius:50%;background:radial-gradient(ellipse at 50% 0,#3b2a75,#120d30 30%,#05040f 55%);box-shadow:0 -4px 30px #7dd3fc99,0 -30px 100px #7c5cff77}
+
+/* Back-to-top rocket */
+.launcher{position:fixed;right:20px;bottom:20px;z-index:25;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#0d0c24cc;text-decoration:none;font-size:1.3rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,box-shadow .3s}
+.launcher span{display:block;rotate:-45deg}
+.launcher.show{opacity:1;visibility:visible}
+.launcher:hover{box-shadow:0 0 25px #a78bfa88}
+
+@media(max-width:900px){.hero-art{transform:none}}
+@media(max-width:650px){.hero{padding-top:60px}.hero-art{height:360px;transform:none;margin:20px 0 0}.education-list{padding-left:32px}.timeline-rocket{left:1px}.education-list::before{left:12px}.education-item{grid-template-columns:64px 1fr;gap:10px}.edu-mark{display:none}}

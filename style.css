@@ -8,7 +8,6 @@
 
 /* Hero entrance */
 .hero{isolation:isolate}
-.hero-canvas{position:absolute;top:0;left:50%;width:100vw;height:100%;translate:-50% 0;z-index:-1;pointer-events:none;mask-image:linear-gradient(#000 70%,transparent)}
 .hero h1 .line{display:block;overflow:hidden;padding:0 .08em .12em 0;margin-bottom:-.12em}
 .hero h1 .line>span{display:block;animation:line-up 1s cubic-bezier(.2,.8,.2,1) .15s backwards}
 .hero h1 .line+.line>span{animation-delay:.3s}
@@ -22,19 +21,10 @@
 /* Living hero art */
 .hero .gradient-text,.section-heading .gradient-text,.contact-inner .gradient-text{background-image:linear-gradient(100deg,var(--purple),var(--pink),var(--cyan),var(--purple));background-size:300% 100%;animation:gradient-flow 7s linear infinite}
 @keyframes gradient-flow{to{background-position:-300% 0}}
-.orbit{animation:spin 18s linear infinite}
-.orbit-two{animation-duration:26s;animation-direction:reverse}
-.orbit::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;left:50%;top:-5px;background:var(--pink);box-shadow:0 0 16px var(--pink)}
-.orbit-two::after{background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
 @keyframes spin{to{rotate:360deg}}
-.monogram{animation:morph 9s ease-in-out infinite alternate}
-@keyframes morph{0%{border-radius:48% 52% 60% 40%}50%{border-radius:60% 40% 42% 58%/55% 58% 42% 45%}100%{border-radius:42% 58% 50% 50%/45% 40% 60% 55%}}
 .float-tag{animation:bob 4s ease-in-out infinite alternate}
 .tag-two{animation-delay:-2s}
 @keyframes bob{to{translate:0 -14px}}
-.spark{animation:spin 8s linear infinite}
-.spark-two{animation:twinkle 2.4s ease-in-out infinite alternate}
-@keyframes twinkle{to{opacity:.25;scale:.6}}
 .status-dot{animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 #86efac99}100%{box-shadow:0 0 0 10px #86efac00}}
 .scroll-cue span{transform-origin:left;animation:stretch 1.6s ease-in-out infinite alternate}
